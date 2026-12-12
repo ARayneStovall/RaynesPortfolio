@@ -561,7 +561,8 @@
       </div>
       <div id="gaugecalc-last-shipped" style="display:none; font-family:'IBM Plex Mono', monospace; font-size:11.5px; color:var(--ink-faint); margin:0 0 6px;"></div>
       <p style="color:var(--ink-soft); max-width:64ch; margin:0 0 6px;">A tool for knitters and crocheters that recalculates a PDF pattern's stitch and row counts for a different gauge and stamps the corrected numbers directly onto the original pattern. Gemini parses the raw pattern text into structured gauge and section data, deterministic code handles the rescaling and rounding math, and a React frontend talks to an Express backend that stamps the corrected values back onto the PDF. Knitting and crocheting are genuine hobbies of mine, this started as a way to solve my own gauge-swapping headaches, not a demo topic.</p>
-      <p style="color:var(--ink-soft); font-size:14.5px; margin:16px 0 0;">Still working out edge cases: stamp alignment drifts on multi-column patterns, and increases and decreases aren't handled yet.</p>
+      <p style="color:var(--ink-soft); font-size:14.5px; margin:16px 0 0;">I measure how accurately it reads patterns against an answer key I reviewed by hand. Across 26 patterns, parsed three times each, the current baseline is 76.2% of checks passed. That covers gauge, sections, stitch and row counts, and repeats, not shaping or the final stamping.</p>
+      <p style="color:var(--ink-soft); font-size:14.5px; margin:16px 0 0;">Still working out edge cases: regularly repeated increases and decreases are rescaled, but less regular shaping isn't reliable yet, stamp alignment can drift on multi-column patterns, and results vary by pattern.</p>
 
       <div class="case-video">
         <a href="https://gaugecalculator.vercel.app/" target="_blank" rel="noopener" aria-label="Open the live gaugeCalc site">
