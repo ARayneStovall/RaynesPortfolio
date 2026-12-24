@@ -89,16 +89,16 @@
   }
   @media (prefers-color-scheme: dark){
     :root{
-      --bg: #141F16;
-      --surface: #2B3A26;
-      --text: #EDEFE3;
-      --ink-soft: rgba(237,239,227,0.72);
-      --ink-faint: rgba(237,239,227,0.55);
-      --teal: #7FAE86;
-      --teal-tint: rgba(127,174,134,0.16);
-      --gold: #C9A659;
-      --line: rgba(237,239,227,0.16);
-      --panel: #33422C;
+      --bg: #0F1311;
+      --surface: #171D19;
+      --text: #E8EDE9;
+      --ink-soft: #B9C2BB;
+      --ink-faint: #8D978F;
+      --teal: #85C29C;
+      --teal-tint: rgba(133,194,156,0.14);
+      --gold: #85C29C;
+      --line: #29322C;
+      --panel: #171D19;
     }
   }
   *{box-sizing:border-box;}
@@ -142,7 +142,8 @@
     border-bottom:1px solid var(--line);
   }
   @media (prefers-color-scheme: dark){
-    header{background:rgba(20,31,22,0.88);}
+    header{background:rgba(15,19,17,0.88);}
+    .contact-card{border:1px solid var(--line);}
   }
   nav{
     display:flex; align-items:center; justify-content:space-between;
@@ -263,7 +264,10 @@
     border-radius:2px; overflow:hidden; margin-top:20px; border:1px solid var(--line); line-height:0;
   }
   .case-video video{width:100%; display:block; height:auto;}
-  .case-video img{width:100%; display:block; max-height:380px; object-fit:contain; background:#1F0510;}
+  .case-video img{width:100%; display:block; height:auto;}
+  @media (prefers-color-scheme: dark){
+    .case-video img{filter:brightness(0.82);}
+  }
 
   .poster-wrap{margin-top:20px;}
   .poster-btn{
@@ -567,7 +571,7 @@
 
       <div class="case-video">
         <a href="https://gaugecalculator.vercel.app/" target="_blank" rel="noopener" aria-label="Open the live gaugeCalc site">
-          <img src="media/gaugecalc-preview.jpg" alt="Screenshot of the gaugeCalc web app" loading="lazy" width="1000" height="640">
+          <img src="media/gaugecalc-card.png" alt="gaugeCalc: a pattern line reading cast on 88 stitches, changed to 80 for a new gauge" loading="lazy" width="1200" height="630">
         </a>
       </div>
       <div class="media-cap">Live preview — click to open gaugecalculator.vercel.app</div>

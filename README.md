@@ -28,7 +28,7 @@ Open `index.html` in a browser to preview locally, no server needed. Since it's 
 A few things worth knowing before making changes:
 
 - **Check both color schemes.** Any CSS change should be checked in both light and dark mode (e.g. via browser devtools' rendering emulation), since they share selectors but diverge on custom-property values.
-- **`media/og-image.jpg` and `media/gaugecalc-preview.jpg` are static screenshots, not CSS-driven.** If the color palette or the live gaugeCalc app changes, these won't update on their own and need to be regenerated manually.
+- **`media/og-image.jpg` and `media/gaugecalc-card.png` are static images, not CSS-driven.** If the color palette changes or gaugeCalc gets a new preview card, these won't update on their own and need to be replaced manually.
 - **Media sizing.** Images and videos use explicit `width`/`height` attributes to prevent layout shift, paired with `height:auto` in CSS. Dropping the CSS `height:auto` while keeping the HTML attributes will distort the image.
 
 ## Deployment
