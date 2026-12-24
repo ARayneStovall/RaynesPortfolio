@@ -176,8 +176,7 @@
   .hero h1{font-size:clamp(24px, 4.5vw, 40px); line-height:1.22; max-width:58ch; text-align:center; margin-left:auto; margin-right:auto;}
   .hero h1 em{font-style:italic; color:var(--teal);}
   .hero .role{
-    font-family:'IBM Plex Mono', monospace;
-    font-size:14px; color:var(--ink-soft); margin:0; max-width:42ch;
+    font-size:16px; color:var(--ink-soft); margin:0; max-width:46ch;
   }
   .hero-cta{margin-top:42px; display:flex; justify-content:center; gap:14px; flex-wrap:wrap;}
   .btn{
@@ -242,7 +241,8 @@
   #creative{padding-top:24px;}
   #creative .section-head{margin-bottom:24px;}
   #creative .section-head h2{font-size:20px;}
-  .creative-grid{display:grid; grid-template-columns:1fr 1fr; gap:22px;}
+  .creative-grid{display:grid; grid-template-columns:repeat(3, 1fr); gap:22px;}
+  .creative-grid .case{padding:22px;}
   .case--compact{margin-bottom:0;}
   .case--compact h3{font-size:19px;}
 
@@ -268,41 +268,6 @@
   @media (prefers-color-scheme: dark){
     .case-video img{filter:brightness(0.82);}
   }
-
-  .poster-wrap{margin-top:20px;}
-  .poster-btn{
-    all:unset; cursor:zoom-in; display:block; width:100%; position:relative;
-    border:1px solid var(--line); border-radius:var(--radius); overflow:hidden;
-  }
-  .poster-btn img{width:100%; height:auto; display:block;}
-  .poster-btn .cap{
-    display:block; padding:9px 12px; background:var(--surface);
-    border-top:1px solid var(--line); color:var(--ink-faint);
-    font-family:'IBM Plex Mono', monospace; font-size:11px; text-align:left;
-  }
-  .media-cap{
-    margin-top:8px; color:var(--ink-faint);
-    font-family:'IBM Plex Mono', monospace; font-size:11px;
-  }
-
-  .lightbox{
-    display:none; position:fixed; inset:0; background:rgba(20,20,45,0.92); z-index:100;
-    align-items:center; justify-content:center; padding:40px; cursor:zoom-out;
-  }
-  .lightbox.open{display:flex;}
-  .lightbox img{max-width:100%; max-height:100%; border-radius:2px; box-shadow:0 20px 60px rgba(0,0,0,0.4);}
-  .lightbox-close{
-    position:absolute; top:24px; right:28px; color:#fff; font-family:'IBM Plex Mono', monospace;
-    font-size:12px; letter-spacing:0.08em; text-transform:uppercase; background:none; border:1px solid rgba(255,255,255,0.4);
-    padding:8px 14px; border-radius:2px; cursor:pointer;
-  }
-
-  .reel{
-    position:relative;
-    border:1px solid var(--line); border-radius:var(--radius); overflow:hidden;
-    margin-bottom:26px; background:var(--ink); line-height:0;
-  }
-  .reel video{width:100%; display:block; height:auto;}
 
   /* ---- click-to-play ---- */
   .play-btn{
@@ -331,13 +296,10 @@
   }
 
   /* ---- skills ---- */
-  .skill-grid{display:grid; grid-template-columns:repeat(4, 1fr); gap:0; border-top:1px solid var(--line); border-left:1px solid var(--line);}
-  .skill-col{border-right:1px solid var(--line); border-bottom:1px solid var(--line); padding:22px 18px;}
-  .skill-col .eyebrow{flex-direction:column; align-items:flex-start; gap:8px; margin-bottom:16px;}
-  .skill-col .eyebrow::before{content:none;}
-  .skill-col .eyebrow::after{content:""; width:28px; height:2px; background:var(--teal); display:block;}
-  .skill-col ul{list-style:none; margin:0; padding:0;}
-  .skill-col li{font-size:14.5px; color:var(--ink-soft); padding:5px 0;}
+  .skill-rows{margin:0; display:grid; grid-template-columns:repeat(3, 1fr); border-top:1px solid var(--line); border-left:1px solid var(--line);}
+  .skill-rows > div{padding:22px 18px; border-right:1px solid var(--line); border-bottom:1px solid var(--line);}
+  .skill-rows dt{font-family:'IBM Plex Mono', monospace; font-size:12px; text-transform:uppercase; letter-spacing:0.08em; color:var(--teal); margin-bottom:14px;}
+  .skill-rows dd{margin:0; font-size:14.5px; color:var(--ink-soft); padding:4px 0;}
 
   /* ---- contact ---- */
   #contact{padding-bottom:110px;}
@@ -368,7 +330,7 @@
     .hero-intro{flex-direction:column; text-align:center;}
     #about .grid{grid-template-columns:1fr;}
     .creative-grid{grid-template-columns:1fr;}
-    .skill-grid{grid-template-columns:1fr;}
+    .skill-rows{grid-template-columns:1fr;}
     .role-item{grid-template-columns:1fr; gap:6px;}
     .contact-card{flex-direction:column; align-items:flex-start;}
     .fact-list .v{text-align:left;}
@@ -377,6 +339,35 @@
   @media (prefers-reduced-motion: reduce){
     html{scroll-behavior:auto;}
     .reveal{opacity:1; transform:none; transition:none;}
+  }
+  .case--split{display:grid; grid-template-columns:1fr 1fr; gap:32px; align-items:center;}
+  .case--split .case-head{margin-bottom:0;}
+  .case--split .sum + .stack{margin-top:14px;}
+  .case--split .when, #gaugecalc-last-shipped{font-family:'IBM Plex Mono', monospace; font-size:11.5px; color:var(--ink-faint);}
+  .case--split .case-meta .when{padding-top:0;}
+  .case--split .sum{color:var(--ink-soft); font-size:14.5px; margin:12px 0 0;}
+  .case--split .note{color:var(--ink-faint); font-size:13px; margin:10px 0 14px;}
+  .case--split .case-video{margin-top:0;}
+  @media (max-width:760px){ .case--split{grid-template-columns:1fr; gap:18px;} }
+  .case--split:has(.more){cursor:pointer;}
+  .more{grid-column:1 / -1; margin-top:-14px; cursor:auto;}
+  .more summary{font-family:'IBM Plex Mono', monospace; font-size:11.5px; color:var(--teal); cursor:pointer; width:max-content;}
+  .more[open] summary{margin-bottom:12px;}
+  .more p{color:var(--ink-soft); font-size:14.5px; max-width:72ch; margin:0 0 12px;}
+  .job{border-bottom:1px solid var(--line);}
+  .job summary{display:grid; grid-template-columns:170px 1fr 16px; gap:24px; align-items:baseline; padding:13px 0; cursor:pointer; list-style:none;}
+  .job summary::-webkit-details-marker{display:none;}
+  .job summary::after{content:"+"; color:var(--teal); font-family:'IBM Plex Mono', monospace; text-align:right;}
+  .job[open] summary::after{content:"−";}
+  .job .when{font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--ink-faint);}
+  .job .title{font-family:'Newsreader', serif; font-size:17px; margin-right:10px;}
+  .job .org{color:var(--ink-soft); font-size:14px;}
+  .job .body{padding:0 0 16px 194px; font-size:14.5px; color:var(--ink-soft);}
+  .job .body ul{margin:0 0 8px; padding-left:18px;}
+  @media (max-width:760px){
+    .job summary{grid-template-columns:1fr 16px; gap:2px 12px;}
+    .job .when{grid-column:1 / -1;}
+    .job .body{padding-left:0;}
   }
 </style>
 </head>
@@ -388,9 +379,9 @@
   <nav>
     <span class="nav-name">ABBY RAYNE STOVALL</span>
     <ul class="nav-links">
+      <li><a href="#projects">Projects</a></li>
       <li><a href="#about">About</a></li>
       <li><a href="#experience">Experience</a></li>
-      <li><a href="#projects">Projects</a></li>
       <li><a href="#skills">Skills</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
@@ -403,7 +394,7 @@
     <div class="eyebrow">AI Engineer</div>
     <h1>I use LLMs where the work needs <em>judgment</em>, and deterministic code where the numbers need to be <em>exact</em>.</h1>
     <div class="hero-intro">
-      <p class="role">I'm an AI systems engineer who pairs LLM prompt engineering with deterministic systems, built in Python, Go, and TypeScript. Wellesley College, B.A. Media Arts &amp; Sciences, Computer Science Concentration.</p>
+      <p class="role">I'm an AI systems engineer who pairs LLM prompt engineering with deterministic systems, built in Python, Go, and TypeScript.</p>
       <img class="hero-photo" src="media/headshot.jpg" alt="Photo of Abby Rayne Stovall" width="500" height="500">
     </div>
 
@@ -414,6 +405,62 @@
     </div>
   </section>
 
+  <section id="projects">
+    <div class="section-head">
+      <div class="eyebrow">Selected Work</div>
+      <h2>Case studies &amp; builds.</h2>
+    </div>
+
+    <div class="case case--split">
+      <div>
+        <span class="case-badge" id="gaugecalc-badge">Full-Stack Web App</span>
+        <div class="case-head"><h3>gaugeCalc</h3></div>
+        <div class="case-meta"><div class="when">2026 — present</div><a class="case-link" href="https://gaugecalculator.vercel.app/" target="_blank" rel="noopener">Live site ↗</a><a class="case-link" href="https://github.com/ARayneStovall/gauge-calc" target="_blank" rel="noopener">Repo ↗</a></div><div id="gaugecalc-last-shipped" style="display:none; margin-top:4px"></div>
+        <p class="sum">Upload a knitting pattern PDF and your gauge, and get it back with new stitch and row counts stamped over the originals. Gemini reads the messy text; deterministic code does the math.</p>
+        <p class="note">Parsing gets 77.7% of checks right across 26 sample patterns, each parsed up to three times. This doesn’t measure the final stamped numbers.</p>
+        <div class="stack"><span>TypeScript</span><span>React</span><span>Express</span><span>Gemini API</span><span>pdf-lib</span></div>
+      </div>
+      <div class="media"><div class="case-video"><a href="https://gaugecalculator.vercel.app/" target="_blank" rel="noopener"><img src="media/gaugecalc-card.png" alt="gaugeCalc: a pattern line reading cast on 88 stitches, changed to 80 for a new gauge" loading="lazy" width="1200" height="630"></a></div></div>
+      <details class="more"><summary>Read more</summary>
+        <p>Gemini turns a pattern’s unstructured text into structured gauge and section data. From there, no LLM is involved: code rescales each count to fit its stitch pattern, keeps numbers that depend on each other consistent (a sock’s heel, gusset and toe, for example), and draws the results onto the original PDF. It’s built with React, Express, pdfjs-dist and pdf-lib.</p>
+        <p>I measure it against hand-checked answer keys. Stamped output matches 100% on the 21 patterns with stamp keys, which is a best case because each has code built for it. On 17 patterns without custom code, 46% of the numbers in size lists were changed. That counts changes, not whether each was right.</p>
+        <p>When the code can’t safely change a number, it generally leaves it as printed, and the results page lists missed numbers to check by hand. It handles knitting patterns only.</p>
+        <p>I knit and crochet, and started this to solve my own gauge-swapping headaches.</p>
+      </details>
+    </div>
+
+    <div class="case case--split">
+      <div>
+        <span class="case-badge">Go App · LLM Tool Use</span>
+        <div class="case-head"><h3>Bonnie</h3></div>
+        <div class="case-meta"><div class="when">2026 — present</div><a class="case-link" href="https://github.com/ARayneStovall/bonnie" target="_blank" rel="noopener">Repo ↗</a></div>
+        <p class="sum">Ask questions about your Obsidian notes, approve the edits it suggests, and practise interview questions from them out loud. The model proposes; the program checks, shows and writes.</p>
+        <p class="note">On my own notes: cited a right note on 18 of 20 questions, and said when they didn’t cover it on 5 of 5 (one run).</p>
+        <div class="stack"><span>Go</span><span>Gemini API</span><span>SQLite</span><span>Obsidian</span></div>
+      </div>
+      <div class="media"><div class="case-video"><a href="https://github.com/ARayneStovall/bonnie" target="_blank" rel="noopener"><img src="media/bonnie.png" alt="Bonnie answering a question with a citation, beside the note it came from" loading="lazy" width="1300" height="820"></a></div></div>
+    </div>
+
+    <div class="case case--split">
+      <div>
+        <span class="case-badge">CHI Award Recipient · Team of 3</span>
+        <div class="case-head"><h3>LinguaGemma</h3></div>
+        <div class="case-meta"><div class="when">Sept 2023 – May 2024</div><a class="case-link" href="https://github.com/ARayneStovall/LinguaGemma" target="_blank" rel="noopener">Repo ↗</a><a class="case-link" href="https://dl.acm.org/doi/10.1145/3613905.3648628" target="_blank" rel="noopener">Publication ↗</a><a class="case-link" href="media/linguagemma-poster.png" target="_blank">Poster ↗</a></div>
+        <p class="sum">A chatbot with two prompt-driven teaching logics, growth-mindset and fixed-mindset, compared in a controlled study. I designed and hosted it.</p>
+        <p class="note">The growth-mindset logic showed higher comfort, confidence and engagement. Published at CHI EA ’24.</p>
+        <div class="stack"><span>Node.js</span><span>Express</span><span>OpenAI API</span></div>
+      </div>
+      <div class="media"><div class="case-video"><video playsinline preload="none" poster="media/reel-poster.jpg"><source src="media/reel.mp4" type="video/mp4"></video><button type="button" class="play-btn" aria-label="Play LinguaGemma demo" onclick="playVideo(this)"><span class="play-icon"></span></button></div></div>
+      <details class="more"><summary>Read more</summary>
+        <p>An LLM-based chatbot with two distinct prompt-driven teaching logics, benchmarked against each other in a controlled study.</p>
+        <p>A chatbot's "personality" is really just its prompt-level rules, and different rule sets should produce measurably different outcomes — so we built two prompt logics and compared them directly.</p>
+        <p>Designed and hosted the chatbot locally, developing separate prompt logic for a growth-mindset agent and a fixed-mindset control. Assessed impact using word-search recall tests and thematic and semantic analysis of chat logs. The growth-mindset logic demonstrated higher comfort, confidence, and engagement, winning the 2024 CHI undergraduate research competition. Collaborated with two classmates, coordinating study design and project timeline.</p>
+        <p>Published as "Exploring LLM-based Chatbot for Language Learning and Cultivation of Growth Mindset" at CHI EA '24 (DOI: <a href="https://dl.acm.org/doi/10.1145/3613905.3648628" target="_blank" rel="noopener">10.1145/3613905.3648628</a>).</p>
+      </details>
+    </div>
+
+  </section>
+
   <section id="about" class="reveal">
     <div class="section-head">
       <div class="eyebrow">About</div>
@@ -422,14 +469,11 @@
     <div class="grid">
       <div>
         <p>I design systems where LLMs handle judgment and deterministic code handles precision. At Notable Systems, I built LLM prompts and boolean rules that power automated approval and denial recommendations for healthcare insurance platforms, then wrote Go, Python, and shell scripts to automate rule testing and data extraction.</p>
-        <p>LinguaGemma, my CHI award-winning senior project at Wellesley, taught me to test prompts instead of trusting them. My team gave a chatbot two different sets of prompt rules, then ran a user study to see whether the difference mattered. Teaching K-1 science sharpened a different skill: turning something ambiguous into clear steps.</p>
-        <p>gaugeCalc puts all of that together. Gemini parses a knitting pattern's messy, unstructured text into structured data, and deterministic code handles the actual rescaling and rounding math, so the math never depends on the model's guess. I score how well it reads patterns against an answer key I reviewed by hand.</p>
-        <p>I'm looking for AI systems engineering and LLM application development roles.</p>
+        <p>LinguaGemma, my CHI award-winning senior project at Wellesley, taught me to test prompts instead of trusting them, and teaching K-1 science taught me to turn something ambiguous into clear steps.</p>
       </div>
       <ul class="fact-list">
         <li><span class="k">Based</span><span class="v">Brooklyn, NY</span></li>
         <li><span class="k">Education</span><span class="v">B.A. Media Arts &amp; Sciences, Concentration in Computer Science, Wellesley College, May&nbsp;2024</span></li>
-        <li><span class="k">Coursework</span><span class="v">Data Structures, Combinatorics &amp; Graph Theory, Social Computing, Computer Graphics, Advanced Projects in Interactive &amp; Playable Media, Intro to Web Development</span></li>
         <li><span class="k">Honors</span><span class="v">2024 CHI Undergraduate Research Competition Winner</span></li>
         <li><span class="k">Currently</span><span class="v">Open to new opportunities</span></li>
       </ul>
@@ -478,157 +522,48 @@
         </div>
       </div>
 
-      <div class="role-item">
-        <div class="meta">2024 – 2025</div>
-        <div>
-          <h3>K-1 Science Teacher</h3>
-          <div class="org">Success Academy Union Square — New York, NY</div>
+      <details class="job">
+        <summary><span class="when">Jul 2024 – Mar 2025</span><span><span class="title">K-1 Science Teacher</span> <span class="org">Success Academy Union Square — New York, NY</span></span></summary>
+        <div class="body">
           <div class="org-desc">NYC charter school network known for rigorous, inquiry-based K–12 curriculum.</div>
-          <div class="sub-dates" style="margin-bottom:10px;">Jul 2024 – Mar 2025</div>
           <ul>
             <li>Guided classes of 25–30 students through hands-on lessons, supplementing curriculum with original materials</li>
             <li>Partnered with parents on at-home strategies, communicating progress and next steps</li>
           </ul>
         </div>
-      </div>
-
-      <div class="role-item">
-        <div class="meta">2023 – 2024</div>
-        <div>
-          <div class="org">Johns Hopkins Center for Talented Youth — Baltimore, MD</div>
-
-          <div class="sub-role">
-            <div class="sub-role-head">
-              <h4>Residential Program Assistant</h4>
-              <span class="sub-dates">Jun 2024 – Jul 2024</span>
-            </div>
+      </details>
+      <details class="job">
+        <summary><span class="when">Summers 2023, 2024</span><span><span class="title">Residential Assistant &amp; Program Assistant</span> <span class="org">Johns Hopkins Center for Talented Youth — Baltimore, MD</span></span></summary>
+        <div class="body">
+          <div class="sub-role-head"><h4>Residential Program Assistant</h4><span class="sub-dates">Jun 2024 – Jul 2024</span></div>
             <ul>
               <li>Handled front desk, supply runs, and student transportation, stepping into RA duties as needed</li>
             </ul>
-          </div>
-
-          <div class="sub-role">
-            <div class="sub-role-head">
-              <h4>Residential Assistant</h4>
-              <span class="sub-dates">Jul 2023 – Aug 2023</span>
-            </div>
+          <div class="sub-role-head"><h4>Residential Assistant</h4><span class="sub-dates">Jul 2023 – Aug 2023</span></div>
             <ul>
               <li>Planned and ran daily activities and weekend events for students; set and enforced program expectations</li>
             </ul>
-          </div>
         </div>
-      </div>
-
-      <div class="role-item">
-        <div class="meta">2023 – 2024</div>
-        <div>
-          <h3>Computing Help Desk Student Worker</h3>
-          <div class="org">Wellesley College — Wellesley, MA</div>
-          <div class="sub-dates" style="margin-bottom:10px;">Oct 2023 – May 2024</div>
+      </details>
+      <details class="job">
+        <summary><span class="when">Oct 2023 – May 2024</span><span><span class="title">Computing Help Desk Student Worker</span> <span class="org">Wellesley College — Wellesley, MA</span></span></summary>
+        <div class="body">
           <ul>
             <li>Handled password resets and general tech guidance for Wellesley students, staff, and alumni</li>
             <li>Created and managed tickets for complex issues; reset returned devices and ran equipment check-in/out</li>
           </ul>
         </div>
-      </div>
-
-      <div class="role-item">
-        <div class="meta">2022</div>
-        <div>
-          <h3>Intern</h3>
-          <div class="org">Peggy Guggenheim Collection — Venice, Italy</div>
-          <div class="sub-dates" style="margin-bottom:10px;">Jun 2022 – Jul 2022</div>
+      </details>
+      <details class="job">
+        <summary><span class="when">Jun 2022 – Jul 2022</span><span><span class="title">Intern</span> <span class="org">Peggy Guggenheim Collection — Venice, Italy</span></span></summary>
+        <div class="body">
           <ul>
             <li>Managed ticket sales and gallery security at a major modern art museum</li>
             <li>Researched exhibits and gave public talks to visitors on the artworks' history and context</li>
           </ul>
         </div>
-      </div>
-
+      </details>
     </div>
-  </section>
-
-  <section id="projects" class="reveal">
-    <div class="section-head">
-      <div class="eyebrow">Selected Work</div>
-      <h2>Case studies &amp; builds.</h2>
-    </div>
-
-    <div class="case">
-      <span class="case-badge" id="gaugecalc-badge">Full-Stack Web App · LLM + Deterministic Logic</span>
-      <div class="case-head">
-        <h3>gaugeCalc</h3>
-        <div class="case-meta">
-          <div class="when">2026 — present</div>
-          <a class="case-link" href="https://gaugecalculator.vercel.app/" target="_blank" rel="noopener">Live site ↗</a>
-          <a class="case-link" href="https://github.com/ARayneStovall/gauge-calc" target="_blank" rel="noopener">View repo ↗</a>
-        </div>
-      </div>
-      <div id="gaugecalc-last-shipped" style="display:none; font-family:'IBM Plex Mono', monospace; font-size:11.5px; color:var(--ink-faint); margin:0 0 6px;"></div>
-      <p style="color:var(--ink-soft); max-width:64ch; margin:0 0 6px;">A tool for knitters and crocheters that recalculates a PDF pattern's stitch and row counts for a different gauge and stamps the corrected numbers directly onto the original pattern. Gemini parses the raw pattern text into structured gauge and section data, deterministic code handles the rescaling and rounding math, and a React frontend talks to an Express backend that stamps the corrected values back onto the PDF. Knitting and crocheting are genuine hobbies of mine, this started as a way to solve my own gauge-swapping headaches, not a demo topic.</p>
-      <p style="color:var(--ink-soft); font-size:14.5px; margin:16px 0 0;">I measure how accurately it reads patterns against an answer key I reviewed by hand. Across 26 patterns, parsed three times each, the current baseline is 76.2% of checks passed. That covers gauge, sections, stitch and row counts, and repeats, not shaping or the final stamping.</p>
-      <p style="color:var(--ink-soft); font-size:14.5px; margin:16px 0 0;">Still working out edge cases: regularly repeated increases and decreases are rescaled, but less regular shaping isn't reliable yet, stamp alignment can drift on multi-column patterns, and results vary by pattern.</p>
-
-      <div class="case-video">
-        <a href="https://gaugecalculator.vercel.app/" target="_blank" rel="noopener" aria-label="Open the live gaugeCalc site">
-          <img src="media/gaugecalc-card.png" alt="gaugeCalc: a pattern line reading cast on 88 stitches, changed to 80 for a new gauge" loading="lazy" width="1200" height="630">
-        </a>
-      </div>
-      <div class="media-cap">Live preview — click to open gaugecalculator.vercel.app</div>
-
-      <div class="stack" style="margin-top:16px;"><span>TypeScript</span><span>Node.js</span><span>Express</span><span>React</span><span>Gemini API</span><span>pdfjs-dist</span><span>pdf-lib</span></div>
-    </div>
-
-    <div class="case">
-      <span class="case-badge">LLM Prompt Design · Team of 3 · CHI Award Recipient</span>
-      <div class="case-head">
-        <h3>LinguaGemma</h3>
-        <div class="case-meta">
-          <div class="when">Advanced Projects in Interactive Media — Sept 2023 – May 2024</div>
-          <a class="case-link" href="https://github.com/ARayneStovall/LinguaGemma" target="_blank" rel="noopener">View repo ↗</a>
-          <a class="case-link" href="https://dl.acm.org/doi/10.1145/3613905.3648628" target="_blank" rel="noopener">View publication ↗</a>
-        </div>
-      </div>
-      <p style="color:var(--ink-soft); max-width:64ch; margin:0 0 6px;">An LLM-based chatbot with two distinct prompt-driven teaching logics, benchmarked against each other in a controlled study.</p>
-      <p style="color:var(--ink-soft); font-size:14.5px; margin:9px 0 0;">A chatbot's "personality" is really just its prompt-level rules, and different rule sets should produce measurably different outcomes — so we built two prompt logics and compared them directly.</p>
-      <p style="color:var(--ink-soft); font-size:14.5px; margin:16px 0 0;">Designed and hosted the chatbot locally, developing separate prompt logic for a growth-mindset agent and a fixed-mindset control. Assessed impact using word-search recall tests and thematic and semantic analysis of chat logs. The growth-mindset logic demonstrated higher comfort, confidence, and engagement, winning the 2024 CHI undergraduate research competition. Collaborated with two classmates, coordinating study design and project timeline.</p>
-      <p style="color:var(--ink-soft); font-size:14.5px; margin:9px 0 0;">Published as "Exploring LLM-based Chatbot for Language Learning and Cultivation of Growth Mindset" at CHI EA '24 (DOI: <a href="https://dl.acm.org/doi/10.1145/3613905.3648628" target="_blank" rel="noopener">10.1145/3613905.3648628</a>).</p>
-
-      <div class="reel" style="margin-top:20px; margin-bottom:8px;">
-        <video playsinline preload="none" poster="media/reel-poster.jpg">
-          <source src="media/reel.mp4" type="video/mp4">
-        </video>
-        <button type="button" class="play-btn" aria-label="Play LinguaGemma demo" onclick="playVideo(this)"><span class="play-icon"></span></button>
-      </div>
-      <div class="media-cap">Demo: interacting with the LinguaGemma chatbot</div>
-
-      <div class="poster-wrap">
-        <button type="button" class="poster-btn" onclick="openLightbox(this.querySelector('img'))">
-          <img src="media/linguagemma-poster-preview.jpg" data-full="media/linguagemma-poster.png" alt="Full LinguaGemma research poster" loading="lazy" width="1200" height="900">
-          <span class="cap">Full research poster. Click to enlarge.</span>
-        </button>
-      </div>
-      <div class="stack" style="margin-top:16px;"><span>Node.js</span><span>Express</span><span>OpenAI API</span></div>
-    </div>
-
-    <div class="case">
-      <span class="case-badge">Web Application Development · Team of 3</span>
-      <div class="case-head">
-        <h3>Clipboard</h3>
-        <div class="when">Spring 2023</div>
-      </div>
-      <p style="color:var(--ink-soft); max-width:64ch; margin:0 0 6px;">Developed a web application to help Wellesley students find collaborators for shared interests, ranging from weekly badminton to website redesigns.</p>
-      <p style="color:var(--ink-soft); font-size:14.5px; margin:16px 0 0;">Groups remain hidden until reaching a member cap, after which chat and event planning features unlock automatically. I developed this logic end to end, including the underlying public and private visibility rules. Collaborated with two classmates.</p>
-
-      <div class="case-video">
-        <video playsinline preload="none" poster="media/clipboard-poster.jpg">
-          <source src="media/clipboard.mp4" type="video/mp4">
-        </video>
-        <button type="button" class="play-btn" aria-label="Play Clipboard demo" onclick="playVideo(this)"><span class="play-icon"></span></button>
-      </div>
-      <div class="stack" style="margin-top:16px;"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Firebase</span></div>
-    </div>
-
   </section>
 
   <section id="creative" class="reveal">
@@ -637,6 +572,14 @@
       <h2>Other creative work.</h2>
     </div>
     <div class="creative-grid">
+      <div class="case case--compact">
+        <span class="case-badge">Web App · Team of 3</span>
+        <h3>Clipboard</h3>
+        <p style="color:var(--ink-soft); font-size:14.5px; margin:6px 0 0;">Helps Wellesley students find collaborators. Groups stay hidden until they reach a member cap, then chat and event planning unlock.</p>
+        <div class="case-video" style="margin-top:16px;"><video playsinline preload="none" poster="media/clipboard-poster.jpg"><source src="media/clipboard.mp4" type="video/mp4"></video><button type="button" class="play-btn" aria-label="Play Clipboard demo" onclick="playVideo(this)"><span class="play-icon"></span></button></div>
+        <div class="stack" style="margin-top:14px;"><span>JavaScript</span><span>Firebase</span><span>HTML</span><span>CSS</span></div>
+      </div>
+
       <div class="case case--compact">
         <span class="case-badge">Game Design · Unity · Team of 2</span>
         <h3>In A Jam!</h3>
@@ -670,54 +613,34 @@
       <div class="eyebrow">Toolkit</div>
       <h2>Tools &amp; skills.</h2>
     </div>
-    <div class="skill-grid">
-      <div class="skill-col">
-        <div class="eyebrow">AI &amp; Systems</div>
-        <ul>
-          <li>LLM &amp; system prompt engineering</li>
-          <li>Agentic AI patterns</li>
-          <li>Claude Code</li>
-          <li>Claude API</li>
-          <li>Gemini API</li>
-          <li>SQL &amp; data pipelines</li>
-          <li>Regex</li>
-          <li>Firebase</li>
-          <li>Git</li>
-        </ul>
+    <dl class="skill-rows">
+      <div>
+        <dt>AI &amp; LLMs</dt>
+        <dd>Prompt engineering</dd>
+        <dd>Tool use &amp; retrieval</dd>
+        <dd>Evaluation against answer keys</dd>
+        <dd>Claude API</dd>
+        <dd>Gemini API</dd>
+        <dd>Claude Code</dd>
       </div>
-      <div class="skill-col">
-        <div class="eyebrow">Languages</div>
-        <ul>
-          <li>Python &amp; Go</li>
-          <li>JavaScript</li>
-          <li>TypeScript</li>
-          <li>C#</li>
-          <li>HTML &amp; CSS</li>
-          <li>Linux / Unix</li>
-        </ul>
+      <div>
+        <dt>Languages</dt>
+        <dd>Python</dd>
+        <dd>Go</dd>
+        <dd>TypeScript</dd>
+        <dd>JavaScript</dd>
+        <dd>SQL</dd>
       </div>
-      <div class="skill-col">
-        <div class="eyebrow">Frameworks</div>
-        <ul>
-          <li>React</li>
-          <li>Node.js &amp; Express</li>
-          <li>Three.js</li>
-          <li>Unity</li>
-        </ul>
+      <div>
+        <dt>Tools</dt>
+        <dd>React</dd>
+        <dd>Node.js &amp; Express</dd>
+        <dd>Three.js</dd>
+        <dd>Unity (C# scripting)</dd>
+        <dd>Git</dd>
+        <dd>Linux</dd>
       </div>
-      <div class="skill-col">
-        <div class="eyebrow">Methods &amp; Research</div>
-        <ul>
-          <li>Workflow &amp; project management</li>
-          <li>Agile / Kanban</li>
-          <li>Stakeholder communication</li>
-          <li>Quality assurance (QA)</li>
-          <li>User study design</li>
-          <li>Thematic &amp; semantic analysis</li>
-          <li>Data analysis &amp; processing</li>
-        </ul>
-      </div>
-    </div>
+    </dl>
   </section>
 
   <section id="contact" class="reveal">
@@ -738,11 +661,6 @@
 
 <footer>Abby Rayne Stovall</footer>
 
-<div class="lightbox" id="lightbox" onclick="closeLightbox()">
-  <button class="lightbox-close" onclick="closeLightbox(); event.stopPropagation();">Close ✕</button>
-  <img id="lightbox-img" src="" alt="">
-</div>
-
 <script>
   const revealEls = document.querySelectorAll('.reveal');
   const io = new IntersectionObserver((entries) => {
@@ -755,27 +673,22 @@
   }, { threshold: 0.12 });
   revealEls.forEach(el => io.observe(el));
 
-  function openLightbox(img){
-    const lightboxImg = document.getElementById('lightbox-img');
-    lightboxImg.src = img.dataset.full || img.src;
-    lightboxImg.alt = img.alt;
-    document.getElementById('lightbox').classList.add('open');
-  }
-  function closeLightbox(){
-    document.getElementById('lightbox').classList.remove('open');
-  }
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && document.getElementById('lightbox').classList.contains('open')) {
-      closeLightbox();
-    }
-  });
-
   function playVideo(btn){
     const video = btn.previousElementSibling;
     video.setAttribute('controls', '');
     video.play();
     btn.remove();
   }
+
+  // clicking a card opens its longer description; links, videos and selected text are left alone
+  document.querySelectorAll('.case--split').forEach(card => {
+    const more = card.querySelector('.more');
+    if (!more) return;
+    card.addEventListener('click', (e) => {
+      if (e.target.closest('a, button, video, .more') || String(window.getSelection())) return;
+      more.open = !more.open;
+    });
+  });
 
   (async () => {
     try {
