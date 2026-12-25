@@ -228,14 +228,14 @@ function sized(canvas, w, h){
 }
 
 export function knitScenes(footerHost){
-  const dark = matchMedia('(prefers-color-scheme: dark)');
+  const dark = () => document.documentElement.dataset.theme === 'dark';
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   const park = document.createElement('canvas');
   const scenery = document.createElement('canvas');   // the park without its ducks
   footerHost.appendChild(park);
   let snowy = false, pond = null, parkCtx = null, frame = 0, onScreen = false;
   const light = deepen(COLORS.light);
-  const colors = () => dark.matches ? COLORS.dark : light;
+  const colors = () => dark() ? COLORS.dark : light;
 
   // Central Park from back to front; later pieces cover earlier ones
   function buildPark(){
@@ -424,7 +424,7 @@ export function knitScenes(footerHost){
   const sizes = new ResizeObserver(later);
   sizes.observe(footerHost);
   new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; run(); }).observe(footerHost);
-  dark.addEventListener('change', build);
+  addEventListener('themechange', build);
   still.addEventListener('change', run);
   // the hero tells us what the weather is
   addEventListener('knit-weather', e => { snowy = e.detail === 'snow'; build(); });

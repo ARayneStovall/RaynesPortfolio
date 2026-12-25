@@ -71,14 +71,14 @@ export function knitSkyline(host, caption){
   scene.add(sun);
 
   const still = matchMedia('(prefers-reduced-motion: reduce)');
-  const dark = matchMedia('(prefers-color-scheme: dark)');
+  const dark = () => document.documentElement.dataset.theme === 'dark';
   const dummy = new Object3D(), tint = new Color(), ink = new Color();
   let background = '';
   let mesh = null, stitches = [], start = null, frame = 0, onScreen = true, width = 0, height = 0;
   let weather = { sky: 'partly', night: false };
 
   function palette(){
-    return dark.matches
+    return dark()
       ? { city:'#2F4739', city2:'#3D5A49', far:'#1F3027', trim:'#54806A', steel:'#3B555C', mortar:'#557A64',
           liberty:'#5C9484', ferry:'#A5713F', bridge:'#6E9F80', water:'#2E474C', deep:'#5A876D', granite:'#7C6852', joint:'#5A4A39', cable:'#8A8270', truss:'#86604A', plank:'#6E5C44', foam:'#6F8A90',
           red:'#8F5140', leaf:'#4A7A5B', leaf2:'#375A44', pale:'#24382C', window:'#D6B36A',
@@ -290,7 +290,7 @@ export function knitSkyline(host, caption){
     if (host.clientWidth !== width || host.clientHeight !== height){ build(); run(); }
   }).observe(host);
   new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; run(); }).observe(host);
-  dark.addEventListener('change', () => { paint(); run(); });
+  addEventListener('themechange', () => { paint(); run(); });
   still.addEventListener('change', run);
   renderer.domElement.addEventListener('webglcontextlost', () => {
     cancelAnimationFrame(frame);
