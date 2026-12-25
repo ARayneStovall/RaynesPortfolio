@@ -107,6 +107,7 @@
     margin:0;
     background:radial-gradient(circle at 50% -10%, var(--surface), var(--bg) 60%);
     color:var(--text);
+    overflow-x:clip;
     font-family:'IBM Plex Sans', -apple-system, sans-serif;
     font-size:16px;
     line-height:1.6;
@@ -160,7 +161,17 @@
   .nav-links a:hover{color:var(--teal);}
 
   /* ---- hero ---- */
-  .hero{padding:88px 0 64px;}
+  .hero{padding:40px 0 270px; position:relative;}
+  /* knitted sky and skyline, full width, behind the hero's text */
+  .knit-skyline{
+    position:absolute; top:0; bottom:0; left:calc(50% - 50vw); width:100vw;
+    pointer-events:none; z-index:-1;
+  }
+  .knit-skyline canvas{display:block;}
+  .knit-weather{
+    position:absolute; right:0; bottom:-22px; margin:0;
+    font-family:'IBM Plex Mono', monospace; font-size:10.5px; color:var(--ink-faint);
+  }
   .hero-intro{
     display:flex; align-items:center; justify-content:center; gap:28px;
     margin-top:24px; text-align:left;
@@ -178,7 +189,7 @@
   .hero .role{
     font-size:16px; color:var(--ink-soft); margin:0; max-width:46ch;
   }
-  .hero-cta{margin-top:42px; display:flex; justify-content:center; gap:14px; flex-wrap:wrap;}
+  .hero-cta{margin-top:30px; display:flex; justify-content:center; gap:14px; flex-wrap:wrap;}
   .btn{
     font-family:'IBM Plex Mono', monospace;
     font-size:12.5px; text-transform:uppercase; letter-spacing:0.06em;
@@ -302,8 +313,7 @@
   .skill-rows dd{margin:0; font-size:14.5px; color:var(--ink-soft); padding:4px 0;}
 
   /* ---- contact ---- */
-  #contact{padding-bottom:110px;}
-  .contact-card{
+    .contact-card{
     background:var(--panel); color:#fff; border-radius:var(--radius);
     padding:52px 44px; display:flex; justify-content:space-between; align-items:center; gap:32px; flex-wrap:wrap;
   }
@@ -319,12 +329,21 @@
   }
   .contact-links a:hover{border-color:var(--gold);}
 
-  footer{padding:26px 28px; text-align:center; font-family:'IBM Plex Mono', monospace; font-size:11.5px; color:var(--ink-faint);}
+  /* flat knitted scenery: a park in the footer */
+  .knit-park canvas{display:block; position:absolute; top:0; left:0;}
+  /* the park starts behind the contact card, so its trees rise around it */
+  .knit-park{
+    position:relative; height:640px; margin:-400px 0 14px; overflow:hidden;
+    z-index:-1; pointer-events:none;
+  }
+  #contact{padding-bottom:40px;}
+  footer{padding:0 0 26px; text-align:center; font-family:'IBM Plex Mono', monospace; font-size:11.5px; color:var(--ink-faint);}
 
   .reveal{opacity:0; transform:translateY(14px); transition:opacity .6s ease, transform .6s ease;}
   .reveal.in{opacity:1; transform:translateY(0);}
 
   @media (max-width:760px){
+    .hero{padding:56px 0 200px;}
     nav{flex-wrap:wrap; row-gap:10px;}
     .nav-links{gap:14px; flex-wrap:wrap;}
     .hero-intro{flex-direction:column; text-align:center;}
@@ -403,6 +422,8 @@
       <a class="btn outline" href="media/Abby-Rayne-Stovall-Resume.pdf" target="_blank" rel="noopener">Download résumé</a>
       <a class="btn outline" href="mailto:raynestovall02@gmail.com">Get in touch</a>
     </div>
+    <div class="knit-skyline" aria-hidden="true"></div>
+    <p class="knit-weather" hidden></p>
   </section>
 
   <section id="projects">
@@ -659,7 +680,10 @@
 
 </main>
 
-<footer>Abby Rayne Stovall</footer>
+<footer>
+  <div class="knit-park" aria-hidden="true"></div>
+  Abby Rayne Stovall
+</footer>
 
 <script>
   const revealEls = document.querySelectorAll('.reveal');
@@ -672,6 +696,17 @@
     });
   }, { threshold: 0.12 });
   revealEls.forEach(el => io.observe(el));
+
+  // decoration only: loaded after the page, and the page is fine if it fails
+  addEventListener('load', () => {
+    // first, so it is listening when the skyline reports the weather
+    import('./js/knit-scenes.js')
+      .then(m => m.knitScenes(document.querySelector('.knit-park')))
+      .catch(err => console.warn('Scenery not drawn:', err))
+      .then(() => import('./js/knit-skyline.js')
+      .then(m => m.knitSkyline(document.querySelector('.knit-skyline'), document.querySelector('.knit-weather')))
+      .catch(err => console.warn('Skyline not drawn:', err)));
+  });
 
   function playVideo(btn){
     const video = btn.previousElementSibling;
